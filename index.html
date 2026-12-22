@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOFT.HUE</title>
+<meta name="description" content="Дизайн-студія інтерʼєрів SOFT.HUE. Колір, світло і матеріал у житлових просторах.">
+<meta name="claude:search" content="Лендинг дизайн-студії інтерʼєрів SOFT.HUE українською. Відеобанер із назвою, вирізаною в чорній смузі, проєкт Яблуниця, спальня, що від скролу змінює день на захід і ніч, галерея кімнат, інтерактивна палітра матеріалів, етапи роботи та форма заявки. Interior design studio landing page, portfolio.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@200..500&display=swap">
+<style>
+:root{color-scheme:dark;--hue:#f3cdb4;--ink:#24120a;--soft:#cfc8c3;--pad:clamp(16px,1.1vw,28px);--ease:cubic-bezier(.7,0,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:#000;color:#fff;font:300 16px/1.3 Onest,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}ul{list-style:none}
+:focus-visible{outline:2px solid var(--hue);outline-offset:3px}
+
+.hero{position:relative;height:100vh;height:100svh;min-height:480px;overflow:hidden;background:#000;isolation:isolate}
+/* Відео лежить під усім банером: ті самі кадри видно і в літерах, і нижче смуги */
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:38%;z-index:-1;background:linear-gradient(transparent,rgb(20 10 4/.72))}
+
+/* Чорна смуга. Фон дає сам SVG, тому літери — справжні отвори */
+.band{position:relative;overflow:hidden;padding:0 var(--pad) clamp(12px,1.5vw,28px)}
+/* освітлює відео лише всередині літер */
+.band::before{content:"";position:absolute;inset:0;background:rgb(176 134 108/.42);mix-blend-mode:screen}
+.word{position:relative;margin:0 auto;width:min(100%,calc(29svh*var(--ratio)))}
+.word svg{display:block;width:100%;height:auto;overflow:visible}
+.word .two{display:none}
+.lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0)}
+
+.nav{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:24px;padding:14px 0 clamp(28px,5.2vw,84px);font-size:clamp(14px,1.08vw,18px);color:var(--soft)}
+.links{display:flex;gap:clamp(20px,2.6vw,48px)}
+.links a{display:block;padding:2px 0;white-space:nowrap;transition:color .2s}
+.links a:hover{color:var(--hue)}
+.cta{justify-self:end;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;background:var(--hue);color:var(--ink);font-weight:400;border-radius:3px;white-space:nowrap;transition:background .2s}
+.cta:hover{background:#fff}
+.cta b{display:none;font-weight:inherit}
+.cta svg{width:12px;height:12px;flex:none}
+.menu{display:none;align-items:center;gap:10px;min-height:44px;padding-right:12px;background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+.menu i{position:relative;width:20px;height:8px}
+.menu i::before,.menu i::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform .25s}
+.menu i::before{top:0}.menu i::after{bottom:0}
+.open .menu i::before{transform:translateY(3.25px) rotate(45deg)}
+.open .menu i::after{transform:translateY(-3.25px) rotate(-45deg)}
+
+.copy{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(20px,2.6vw,44px);text-align:center}
+.copy p:first-child{font-size:clamp(25px,2.7vw,48px);font-weight:300;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+.copy p+p{margin-top:10px;font-size:clamp(14px,1.05vw,17px);color:#f1e4db}
+.pause{position:absolute;right:var(--pad);bottom:clamp(14px,2vw,34px);width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:#fff;cursor:pointer}
+.pause svg{width:16px;height:16px;fill:currentColor}
+.pause .play,.paused .pause .stop{display:none}.paused .pause .play{display:block}
+
+/* Поява: кришки літер піднімаються одна за одною, потім проявляється текст */
+@keyframes lift{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+@keyframes show{from{opacity:0;transform:translateY(10px)}}
+.lid{animation:lift .9s var(--ease) calc(.25s + var(--i)*.085s) backwards}
+.links,.menu,.tag,.cta{animation:show .7s ease-out 1.15s backwards}
+.copy p{animation:show .8s ease-out 1.35s backwards}.copy p+p{animation-delay:1.5s}
+
+@media(max-width:1020px){
+ .menu{display:inline-flex}
+ .nav{align-items:center;padding-bottom:22px}
+ .links{display:none;grid-column:1/-1;order:9;gap:clamp(24px,8vw,80px)}
+ .links a{padding:11px 0}
+ .open .links{display:flex;animation:none}
+}
+@media(max-width:640px){
+ .tag,.cta span{display:none}.cta b{display:inline}
+ .nav{grid-template-columns:1fr auto;gap:12px;font-size:15px}
+ .links{gap:clamp(14px,6vw,40px)}
+ .word{width:100%}.word .one{display:none}.word .two{display:block}
+ .band{padding-bottom:16px}
+ .hero video{object-position:46% 50%}
+ .copy{bottom:64px}
+ .pause{bottom:12px;right:50%;transform:translateX(50%)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<main>
+<section class="hero" id="holovna">
+ <video id="film" src="hero.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+
+ <header class="band">
+  <nav class="nav" id="nav" aria-label="Головне меню">
+   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links"><i></i><span>Меню</span></button>
+   <div class="links" id="links">
+    <ul><li><a href="#holovna">Головна</a></li><li><a href="#proiekt">Проєкт</a></li><li><a href="#prostory">Простори</a></li></ul>
+    <ul><li><a href="#studia">Студія</a></li><li><a href="#robota">Як працюємо</a></li><li><a href="#kolir">Палітра</a></li></ul>
+    <ul><li><a href="#svitlo">Світло</a></li><li><a href="#material">Матеріал</a></li><li><a href="#zaiavka">Заявка</a></li></ul>
+   </div>
+   <p class="tag">Інтерʼєри у мʼяких відтінках</p>
+   <a class="cta" href="#zaiavka"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 .5v7h7M6.500 4.500l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.400"/></svg><span>Записатися на консультацію</span><b>Консультація</b></a>
+  </nav>
+  <h1 class="word" aria-label="SOFT.HUE" style="--ratio:8.579">
+   <svg class="one" viewBox="0 -700 6108 712" aria-hidden="true"><path fill-rule="evenodd" d="M-9000-9000H9000V9000H-9000ZM425 12Q336 12 259 2Q182 -9 124 -34Q66 -60 33 -106Q0 -151 0 -220Q0 -222 0 -226Q0 -229 1 -233H242Q241 -229 241 -226Q241 -222 241 -219Q241 -189 261 -173Q281 -157 317 -152Q353 -146 400 -146Q419 -146 440 -146Q460 -147 480 -150Q499 -152 514 -157Q530 -162 540 -170Q549 -179 549 -192Q549 -210 526 -220Q504 -230 466 -236Q427 -241 380 -246Q332 -251 281 -259Q230 -267 182 -282Q135 -296 96 -321Q58 -346 36 -385Q13 -424 13 -480Q13 -540 44 -582Q76 -624 130 -650Q184 -676 254 -688Q324 -700 400 -700Q478 -700 546 -688Q615 -677 668 -652Q720 -627 750 -586Q780 -546 780 -488V-476H541V-480Q541 -500 528 -516Q515 -531 486 -540Q457 -550 410 -550Q362 -550 330 -544Q298 -538 282 -528Q267 -517 267 -505Q267 -487 290 -477Q312 -467 350 -462Q389 -456 436 -451Q484 -446 535 -438Q586 -431 634 -418Q681 -404 720 -380Q758 -356 780 -319Q803 -282 803 -228Q803 -143 754 -90Q704 -37 618 -12Q533 12 425 12ZM1284 12Q1143 12 1040 -31Q937 -74 881 -154Q825 -233 825 -344Q825 -455 881 -535Q937 -615 1040 -658Q1143 -700 1284 -700Q1426 -700 1528 -658Q1631 -615 1687 -535Q1743 -455 1743 -344Q1743 -233 1687 -154Q1631 -74 1528 -31Q1426 12 1284 12ZM1284 -159Q1331 -159 1369 -172Q1407 -184 1434 -208Q1461 -231 1475 -263Q1489 -295 1489 -333V-357Q1489 -395 1475 -426Q1461 -458 1434 -481Q1407 -504 1369 -516Q1331 -529 1284 -529Q1237 -529 1199 -516Q1161 -504 1134 -481Q1107 -458 1093 -426Q1079 -395 1079 -357V-333Q1079 -295 1093 -263Q1107 -231 1134 -208Q1161 -184 1199 -172Q1237 -159 1284 -159ZM1765 0V-688H2461V-517H2012V-401H2405V-230H2012V0ZM2775 0V-499H2483V-688H3314V-499H3022V0ZM3336 0V-206H3597V0ZM3619 0V-688H3866V-444H4233V-688H4480V0H4233V-255H3866V0ZM4922 12Q4780 12 4687 -28Q4594 -67 4548 -144Q4502 -220 4502 -331V-688H4749V-342Q4749 -256 4794 -208Q4840 -160 4922 -160Q5005 -160 5050 -208Q5096 -256 5096 -342V-688H5343V-331Q5343 -220 5297 -144Q5251 -67 5158 -28Q5064 12 4922 12ZM5365 0V-688H6100V-517H5613V-428H6033V-266H5613V-171H6108V0Z"/><rect class="lid" style="--i:0" x="-6" y="-706" width="815" height="724"/><rect class="lid" style="--i:1" x="819" y="-706" width="930" height="724"/><rect class="lid" style="--i:2" x="1759" y="-706" width="708" height="724"/><rect class="lid" style="--i:3" x="2477" y="-706" width="843" height="724"/><rect class="lid" style="--i:4" x="3330" y="-706" width="273" height="724"/><rect class="lid" style="--i:5" x="3613" y="-706" width="873" height="724"/><rect class="lid" style="--i:6" x="4496" y="-706" width="853" height="724"/><rect class="lid" style="--i:7" x="5359" y="-706" width="755" height="724"/></svg>
+   <svg class="two" viewBox="0 0 1000 505.2" aria-hidden="true"><mask id="cut" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="7000" height="7000"><path fill="#fff" d="M-3000-3000H4000V4000H-3000Z"/><g transform="translate(0 194.61) scale(0.27801)"><path fill="#000" d="M425 12Q336 12 259 2Q182 -9 124 -34Q66 -60 33 -106Q0 -151 0 -220Q0 -222 0 -226Q0 -229 1 -233H242Q241 -229 241 -226Q241 -222 241 -219Q241 -189 261 -173Q281 -157 317 -152Q353 -146 400 -146Q419 -146 440 -146Q460 -147 480 -150Q499 -152 514 -157Q530 -162 540 -170Q549 -179 549 -192Q549 -210 526 -220Q504 -230 466 -236Q427 -241 380 -246Q332 -251 281 -259Q230 -267 182 -282Q135 -296 96 -321Q58 -346 36 -385Q13 -424 13 -480Q13 -540 44 -582Q76 -624 130 -650Q184 -676 254 -688Q324 -700 400 -700Q478 -700 546 -688Q615 -677 668 -652Q720 -627 750 -586Q780 -546 780 -488V-476H541V-480Q541 -500 528 -516Q515 -531 486 -540Q457 -550 410 -550Q362 -550 330 -544Q298 -538 282 -528Q267 -517 267 -505Q267 -487 290 -477Q312 -467 350 -462Q389 -456 436 -451Q484 -446 535 -438Q586 -431 634 -418Q681 -404 720 -380Q758 -356 780 -319Q803 -282 803 -228Q803 -143 754 -90Q704 -37 618 -12Q533 12 425 12ZM1284 12Q1143 12 1040 -31Q937 -74 881 -154Q825 -233 825 -344Q825 -455 881 -535Q937 -615 1040 -658Q1143 -700 1284 -700Q1426 -700 1528 -658Q1631 -615 1687 -535Q1743 -455 1743 -344Q1743 -233 1687 -154Q1631 -74 1528 -31Q1426 12 1284 12ZM1284 -159Q1331 -159 1369 -172Q1407 -184 1434 -208Q1461 -231 1475 -263Q1489 -295 1489 -333V-357Q1489 -395 1475 -426Q1461 -458 1434 -481Q1407 -504 1369 -516Q1331 -529 1284 -529Q1237 -529 1199 -516Q1161 -504 1134 -481Q1107 -458 1093 -426Q1079 -395 1079 -357V-333Q1079 -295 1093 -263Q1107 -231 1134 -208Q1161 -184 1199 -172Q1237 -159 1284 -159ZM1765 0V-688H2461V-517H2012V-401H2405V-230H2012V0ZM2775 0V-499H2483V-688H3314V-499H3022V0ZM3336 0V-206H3597V0Z"/></g><g transform="translate(0 500.36) scale(0.40177)"><path fill="#000" d="M0 0V-688H247V-444H614V-688H861V0H614V-255H247V0ZM1303 12Q1161 12 1068 -28Q975 -67 929 -144Q883 -220 883 -331V-688H1130V-342Q1130 -256 1176 -208Q1221 -160 1303 -160Q1386 -160 1432 -208Q1477 -256 1477 -342V-688H1724V-331Q1724 -220 1678 -144Q1632 -67 1538 -28Q1445 12 1303 12ZM1746 0V-688H2481V-517H1994V-428H2414V-266H1994V-171H2489V0Z"/></g></mask><path mask="url(#cut)" d="M-3000-3000H4000V4000H-3000Z"/><g transform="translate(0 194.61) scale(0.27801)"><rect class="lid" style="--i:0" x="-6" y="-706" width="815" height="724"/><rect class="lid" style="--i:1" x="819" y="-706" width="930" height="724"/><rect class="lid" style="--i:2" x="1759" y="-706" width="708" height="724"/><rect class="lid" style="--i:3" x="2477" y="-706" width="843" height="724"/><rect class="lid" style="--i:4" x="3330" y="-706" width="273" height="724"/></g><g transform="translate(0 500.36) scale(0.40177)"><rect class="lid" style="--i:5" x="-6" y="-694" width="873" height="712"/><rect class="lid" style="--i:6" x="877" y="-694" width="853" height="712"/><rect class="lid" style="--i:7" x="1740" y="-694" width="755" height="712"/></g></svg>
+  </h1>
+ </header>
+
+ <section class="copy">
+  <p>Дім починається з кольору</p>
+  <p>Дизайн інтерʼєру, фарбування, декор</p>
+ </section>
+ <button class="pause" id="pause" type="button" aria-label="Зупинити відео">
+  <svg class="stop" viewBox="0 0 16 16"><path d="M3 2h3.5v12H3zM9.500 2H13v12H9.500z"/></svg>
+  <svg class="play" viewBox="0 0 16 16"><path d="M3 1.500 14 8 3 14.500z"/></svg>
+ </button>
+</section>
+
+<!-- Верхня смуга, з'являється після банера -->
+<style>
+section,footer{position:relative}
+.wrap{padding-inline:clamp(16px,4vw,72px)}
+h2{font-weight:300;font-size:clamp(34px,5vw,84px);line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
+h3{font-weight:400;font-size:clamp(22px,2vw,32px);line-height:1.15;letter-spacing:-.02em}
+.sub{font-size:clamp(16px,1.2vw,19px);line-height:1.55;max-width:34em}
+img{display:block;max-width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;border-radius:3px;background:var(--hue);color:var(--ink);font:400 16px/1 Onest,system-ui,sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.js .rise{opacity:0;transform:translateY(28px);transition:opacity .9s ease-out,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rise.in{opacity:1;transform:none}
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px var(--pad);background:rgb(0 0 0/.88);transform:translateY(-101%);visibility:hidden;transition:transform .4s,visibility .4s}
+.top.on{transform:none;visibility:visible}
+.top svg{display:block;height:18px;width:auto;fill:#fff}
+.top div{display:flex;align-items:center;gap:clamp(16px,2vw,32px);font-size:15px;color:var(--soft)}
+.top .lk{padding:12px 0}.top .lk:hover{color:var(--hue)}
+@media(max-width:760px){.top .lk{display:none}}
+</style>
+<div class="top" id="top">
+ <a href="#holovna" aria-label="SOFT.HUE, на початок"><svg viewBox="0 -700 6108 712" aria-hidden="true"><path d="M425 12Q336 12 259 2Q182 -9 124 -34Q66 -60 33 -106Q0 -151 0 -220Q0 -222 0 -226Q0 -229 1 -233H242Q241 -229 241 -226Q241 -222 241 -219Q241 -189 261 -173Q281 -157 317 -152Q353 -146 400 -146Q419 -146 440 -146Q460 -147 480 -150Q499 -152 514 -157Q530 -162 540 -170Q549 -179 549 -192Q549 -210 526 -220Q504 -230 466 -236Q427 -241 380 -246Q332 -251 281 -259Q230 -267 182 -282Q135 -296 96 -321Q58 -346 36 -385Q13 -424 13 -480Q13 -540 44 -582Q76 -624 130 -650Q184 -676 254 -688Q324 -700 400 -700Q478 -700 546 -688Q615 -677 668 -652Q720 -627 750 -586Q780 -546 780 -488V-476H541V-480Q541 -500 528 -516Q515 -531 486 -540Q457 -550 410 -550Q362 -550 330 -544Q298 -538 282 -528Q267 -517 267 -505Q267 -487 290 -477Q312 -467 350 -462Q389 -456 436 -451Q484 -446 535 -438Q586 -431 634 -418Q681 -404 720 -380Q758 -356 780 -319Q803 -282 803 -228Q803 -143 754 -90Q704 -37 618 -12Q533 12 425 12ZM1284 12Q1143 12 1040 -31Q937 -74 881 -154Q825 -233 825 -344Q825 -455 881 -535Q937 -615 1040 -658Q1143 -700 1284 -700Q1426 -700 1528 -658Q1631 -615 1687 -535Q1743 -455 1743 -344Q1743 -233 1687 -154Q1631 -74 1528 -31Q1426 12 1284 12ZM1284 -159Q1331 -159 1369 -172Q1407 -184 1434 -208Q1461 -231 1475 -263Q1489 -295 1489 -333V-357Q1489 -395 1475 -426Q1461 -458 1434 -481Q1407 -504 1369 -516Q1331 -529 1284 -529Q1237 -529 1199 -516Q1161 -504 1134 -481Q1107 -458 1093 -426Q1079 -395 1079 -357V-333Q1079 -295 1093 -263Q1107 -231 1134 -208Q1161 -184 1199 -172Q1237 -159 1284 -159ZM1765 0V-688H2461V-517H2012V-401H2405V-230H2012V0ZM2775 0V-499H2483V-688H3314V-499H3022V0ZM3336 0V-206H3597V0ZM3619 0V-688H3866V-444H4233V-688H4480V0H4233V-255H3866V0ZM4922 12Q4780 12 4687 -28Q4594 -67 4548 -144Q4502 -220 4502 -331V-688H4749V-342Q4749 -256 4794 -208Q4840 -160 4922 -160Q5005 -160 5050 -208Q5096 -256 5096 -342V-688H5343V-331Q5343 -220 5297 -144Q5251 -67 5158 -28Q5064 12 4922 12ZM5365 0V-688H6100V-517H5613V-428H6033V-266H5613V-171H6108V0Z"/></svg></a>
+ <div><a class="lk" href="#proiekt">Проєкт</a><a class="lk" href="#svitlo">Світло</a><a class="lk" href="#prostory">Простори</a><a class="lk" href="#robota">Як працюємо</a><a class="btn" style="min-height:44px" href="#zaiavka">Консультація</a></div>
+</div>
+
+<style>
+.say{background:#000;padding-block:clamp(90px,14vw,220px)}
+.say p{font-weight:300;font-size:clamp(28px,4.3vw,72px);line-height:1.14;letter-spacing:-.03em;max-width:21em}
+.say span{transition:opacity .35s}
+.js .say span{opacity:.24}.js .say span.on{opacity:1}
+</style>
+<section class="say wrap" id="studia">
+ <p id="say">Ми дизайн-студія. Проєктуємо інтерʼєри, у яких колір не кричить, світло працює цілий день, а матеріал хочеться торкнутися рукою.</p>
+</section>
+
+<style>
+.proj{background:#24150d}
+.proj .big{position:relative;height:min(100svh,62vw);min-height:460px;overflow:hidden}
+.proj .big img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover}
+.proj .big::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#24150d)}
+.proj .name{position:absolute;z-index:1;left:0;right:0;bottom:clamp(18px,3vw,48px)}
+.proj .name h2{font-size:clamp(58px,14.5vw,270px);line-height:.95;letter-spacing:-.055em;font-weight:300}
+.pg{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,6vw,110px);padding-block:clamp(40px,6vw,96px) clamp(80px,10vw,170px);align-items:end}
+.pg dl{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;margin-top:36px;font-size:16px}
+.pg dt{color:#c4a893}
+.pg img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.pg figure{display:grid;grid-template-columns:3fr 2fr;gap:clamp(10px,1.4vw,22px);align-items:end}
+@media(max-width:860px){.pg{grid-template-columns:1fr}}
+</style>
+<section class="proj" id="proiekt">
+ <div class="big"><img src="img/living2.jpg" alt="Вітальня з панорамним вікном на ліс, світлим диваном і чорним деревʼяним столом" data-par><div class="name wrap"><h2>Яблуниця</h2></div></div>
+ <div class="pg wrap">
+  <div class="rise">
+   <p class="sub">Дім серед карпатського лісу. Стіни кольору теплої глини, дуб, льон і одне велике вікно, з якого починається весь сценарій світла.</p>
+   <dl><dt>Рік</dt><dd>2026</dd><dt>Стиль</dt><dd>Сучасний мінімалізм</dd><dt>Матеріали</dt><dd>Дуб, льон, камінь, глиняна штукатурка</dd></dl>
+  </div>
+  <figure class="rise"><img src="img/chairs.jpg" alt="Два крісла зі шкіряними сидіннями біля вікна з лляними шторами" loading="lazy"><img src="img/sink.jpg" alt="Кухонна мийка на тлі чорної вертикальної плитки" loading="lazy"></figure>
+ </div>
+</section>
+
+<!-- Одна кімната: день, захід, ніч. Перемикається від скролу або кнопками -->
+<style>
+.day{height:340svh;background:#d8cdc1;color:var(--ink)}
+.day .pin{position:sticky;top:0;height:100vh;height:100svh;min-height:500px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(14px,2.4vh,28px);padding-block:clamp(70px,9vh,92px) clamp(16px,3vh,32px);transition:background .7s,color .5s;background:#d8cdc1}
+.day[data-t="1"] .pin{background:#83451b;color:#fff}
+.day[data-t="2"] .pin{background:#080b14;color:#e9ecf5}
+.day .hd{display:flex;justify-content:space-between;align-items:end;gap:24px}
+.day h2{font-size:clamp(32px,4.4vw,72px)}
+.day .hd p{max-width:20em;line-height:1.5}
+.day .fr{position:relative;overflow:hidden}
+.day .fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.day .fr img+img{opacity:0}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1vw,16px)}
+.sw button{position:relative;min-height:48px;padding:12px 0 0;text-align:left;background:none;border:0;color:inherit;font:400 clamp(16px,1.3vw,20px)/1.2 Onest,system-ui,sans-serif;cursor:pointer;opacity:.62;transition:opacity .3s}
+.sw button[aria-pressed=true]{opacity:1}
+.sw i{position:absolute;inset:0 0 auto;height:3px;background:color-mix(in srgb,currentColor 28%,transparent)}
+.sw i::after{content:"";position:absolute;inset:0;background:currentColor;transform:scaleX(var(--p,0));transform-origin:0 0}
+@media(min-width:1100px){.day h2 br{display:none}.day h2{font-size:clamp(32px,3.7vw,64px)}}
+@media(max-width:760px){.day .hd p{display:none}}
+</style>
+<section class="day" id="svitlo" data-t="0">
+ <div class="pin wrap">
+  <div class="hd"><h2>Одна кімната, <br>три відтінки</h2><p id="dtext" aria-live="polite">Удень паперова перегородка розсіює світло, і кімната лишається спокійною.</p></div>
+  <div class="fr"><img src="img/light-day.jpg" alt="Спальня вдень із мʼяким білим світлом"><img src="img/light-sunset.jpg" alt="Та сама спальня на заході з теплим золотим світлом"><img src="img/light-night.jpg" alt="Та сама спальня вночі з одним світильником біля ліжка"></div>
+  <div class="sw"><button type="button" aria-pressed="true"><i></i>День</button><button type="button" aria-pressed="false"><i></i>Захід</button><button type="button" aria-pressed="false"><i></i>Ніч</button></div>
+ </div>
+</section>
+
+<style>
+.grow{height:200svh;background:#080b14}
+.grow .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.grow video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(var(--y,0) var(--x,0))}
+.grow .tx{position:absolute;left:0;right:0;bottom:clamp(24px,4vw,64px);opacity:var(--o,1)}
+.grow .pin::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgb(15 7 2/.75));opacity:var(--o,1)}
+.grow .tx{z-index:1}
+</style>
+<section class="grow" id="yidalnia">
+ <div class="pin"><video data-lazy src="dining.mp4" poster="dining.jpg" muted loop playsinline preload="none" aria-label="Їдальня: сонце рухається стіною біля довгого столу"></video><div class="tx wrap"><h2>Спершу світло,<br>потім меблі</h2></div></div>
+</section>
+
+<style>
+.rooms{background:#000;padding-block:clamp(80px,10vw,170px)}
+.rooms .hd{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(28px,4vw,60px)}
+.arr{display:flex;gap:8px}
+.arr button,dialog button{width:48px;height:48px;display:grid;place-items:center;background:none;border:1px solid rgb(255 255 255/.35);border-radius:3px;color:#fff;cursor:pointer;transition:background .2s,color .2s}
+.arr button:hover,dialog button:hover{background:var(--hue);color:var(--ink)}
+.arr svg,dialog svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+.reel{display:flex;gap:clamp(10px,1.2vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(16px,4vw,72px);padding-inline:clamp(16px,4vw,72px);list-style:none;scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.reel li{flex:none;scroll-snap-align:start}
+.reel button{display:block;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden}
+.reel img{height:clamp(300px,66svh,700px);width:auto;max-width:none;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.reel button:hover img{transform:scale(1.03)}
+.reel p{margin-top:12px;color:var(--soft)}
+@media(max-width:600px){.reel img{height:auto;width:78vw;aspect-ratio:4/5;object-fit:cover}.reel p{width:78vw}}
+dialog{margin:auto;padding:0;border:0;background:none;max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh;color:#fff}
+dialog::backdrop{background:rgb(0 0 0/.94)}
+dialog img{position:absolute;inset:0;margin:auto;max-width:92vw;max-height:80vh}
+dialog p{position:absolute;left:var(--pad);bottom:28px}
+dialog .arr{position:absolute;right:var(--pad);bottom:16px}
+dialog .x{position:absolute;right:var(--pad);top:16px;background:#000}
+</style>
+<section class="rooms" id="prostory">
+ <div class="hd wrap"><h2>Простори</h2><div class="arr"><button type="button" id="rp" aria-label="Попередні фото"><svg viewBox="0 0 18 18"><path d="M11 3 5 9l6 6"/></svg></button><button type="button" id="rn" aria-label="Наступні фото"><svg viewBox="0 0 18 18"><path d="m7 3 6 6-6 6"/></svg></button></div></div>
+ <ul class="reel" id="reel" tabindex="0" aria-label="Фото просторів"></ul>
+</section>
+<dialog id="box" aria-label="Перегляд фото"><img alt=""><p></p><button class="x" type="button" aria-label="Закрити"><svg viewBox="0 0 18 18"><path d="m3 3 12 12M15 3 3 15"/></svg></button><div class="arr"><button type="button" aria-label="Попереднє"><svg viewBox="0 0 18 18"><path d="M11 3 5 9l6 6"/></svg></button><button type="button" aria-label="Наступне"><svg viewBox="0 0 18 18"><path d="m7 3 6 6-6 6"/></svg></button></div></dialog>
+
+<style>
+.pal{background:#e4d6c5;color:var(--ink);padding-top:clamp(80px,10vw,160px)}
+.pal .hd{display:grid;grid-template-columns:7fr 5fr;gap:24px clamp(28px,6vw,110px);align-items:end;margin-bottom:clamp(32px,5vw,72px)}
+.bands{display:flex;height:clamp(420px,72svh,720px)}
+.bands button{position:relative;flex:1 1 0;min-width:0;overflow:hidden;border:0;padding:0;text-align:left;background:var(--c);color:var(--t);font:400 16px/1.35 Onest,system-ui,sans-serif;cursor:pointer;transition:flex-grow .7s cubic-bezier(.3,.8,.2,1)}
+.bands button[aria-pressed=true]{flex-grow:4.2}
+.bands img{position:absolute;inset:0 0 auto;width:100%;height:calc(100% - clamp(84px,7.4vw,124px));object-fit:cover;object-position:var(--p,50% 50%);opacity:0;transition:opacity .5s}
+.bands [aria-pressed=true] img{opacity:1}
+.bands span{position:absolute;left:clamp(12px,1.4vw,24px);right:8px;bottom:clamp(14px,1.6vw,26px)}
+.bands b{display:block;font-weight:400;font-size:clamp(17px,1.7vw,28px);letter-spacing:-.02em}
+.bands button:focus-visible{outline-offset:-4px;outline-color:currentColor}
+@media(max-width:860px){.pal .hd{grid-template-columns:1fr}.bands{flex-direction:column;height:760px}.bands span{bottom:14px}.bands button{flex-basis:0}.bands [aria-pressed=true]{flex-grow:5}.bands img{height:calc(100% - 76px)}}
+</style>
+<section class="pal" id="kolir">
+ <div class="hd wrap"><h2>Палітра Яблуниці</h2><p class="sub">Ці кольори взяті просто з кадрів проєкту. Торкніться смуги, щоб побачити, де відтінок живе в домі. Кнопки сайту теж перефарбуються.</p></div>
+ <div class="bands" id="bands"></div>
+</section>
+
+<style>
+.mat{background:#24130b;display:grid;grid-template-columns:8fr 5fr;min-height:min(100svh,900px)}
+.mat .v{position:relative;min-height:56vw}
+.mat video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 50%}
+.mat .t{display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:clamp(56px,7vw,120px) clamp(16px,4vw,72px)}
+.mat h2{font-size:clamp(34px,4.1vw,68px)}
+.mat .sub{color:#e6d3c2}
+@media(min-width:861px){.mat .v{min-height:0}}
+@media(max-width:860px){.mat{grid-template-columns:1fr;min-height:0}.mat .t{gap:20px}}
+</style>
+<section class="mat" id="material">
+ <div class="v"><video data-lazy src="stone.mp4" poster="stone.jpg" muted loop playsinline preload="none" aria-label="Вода тече з чорного крана в камʼяну раковину з підсвіткою"></video></div>
+ <div class="t"><h2 class="rise">Камінь, що світиться зсередини</h2><p class="sub rise">Раковина в Яблуниці стала світильником. Підсвітка проходить крізь камінь, і ввечері ванна не потребує верхнього світла.</p></div>
+</section>
+
+<style>
+.work{background:#000;padding-block:clamp(80px,11vw,180px)}
+.wg{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,6vw,110px);margin-top:clamp(36px,5vw,80px)}
+.wg .ph{position:sticky;top:90px;align-self:start;aspect-ratio:4/5;max-height:calc(100svh - 130px);overflow:hidden}
+.wg .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
+.wg .ph img.on{opacity:1}
+.wg ol{list-style:none}
+.wg li{padding-block:clamp(28px,5.5vh,64px);border-top:1px solid rgb(255 255 255/.22)}
+.wg li:last-child{border-bottom:1px solid rgb(255 255 255/.22)}
+.wg h3{font-size:clamp(28px,3.4vw,56px);font-weight:300;letter-spacing:-.03em;transition:color .4s}
+.wg li.on h3{color:var(--hue)}
+.wg li p{margin-top:14px;color:var(--soft)}
+@media(max-width:860px){.wg{grid-template-columns:1fr}.wg .ph{display:none}}
+</style>
+<section class="work wrap" id="robota">
+ <h2>Як ми працюємо</h2>
+ <div class="wg">
+  <div class="ph" id="ph" aria-hidden="true"><img class="on" src="img/hall.jpg" alt=""><img src="img/kitchen.jpg" alt=""><img src="img/dinner.jpg" alt=""><img src="img/bath.jpg" alt=""></div>
+  <ol id="steps">
+   <li class="on"><h3>Знайомство</h3><p class="sub">Говоримо про ваш день, звички й бюджет. Приїжджаємо на обміри та дивимося, як рухається світло.</p></li>
+   <li><h3>Концепція</h3><p class="sub">Планування, палітра, матеріали. Зразки можна потримати в руках ще до першого рендера.</p></li>
+   <li><h3>Візуалізація</h3><p class="sub">Показуємо кожну кімнату вдень і ввечері, щоб рішення ви приймали очима, а не уявою.</p></li>
+   <li><h3>Реалізація</h3><p class="sub">Креслення для будівельників, підбір меблів і світла, авторський нагляд до останньої лампи.</p></li>
+  </ol>
+ </div>
+</section>
+
+<style>
+.ask{background:var(--hue);color:var(--on,var(--ink));transition:background .5s,color .5s;padding-block:clamp(80px,10vw,160px)}
+.ask .g{display:grid;grid-template-columns:7fr 5fr;gap:clamp(36px,6vw,110px);align-items:start}
+.ask .sub{margin-top:24px}
+.ask .ig{display:inline-block;margin-top:clamp(28px,4vw,64px);padding:6px 0;color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.22em;font-size:clamp(22px,2.2vw,34px);letter-spacing:-.02em}.ask .ig:hover{text-decoration-thickness:3px}.ask .ig small{display:block;margin-bottom:4px;font-size:15px;letter-spacing:0}
+.ask label{display:block;margin-bottom:22px;font-size:15px}
+.ask input,.ask textarea{display:block;width:100%;min-height:48px;padding:10px 0;border:0;border-bottom:1.5px solid currentColor;border-radius:0;background:none;color:inherit;font:300 19px/1.4 Onest,system-ui,sans-serif}
+.ask textarea{min-height:92px;resize:vertical}
+.ask :focus-visible{outline-color:currentColor}
+.ask .btn{background:var(--on,var(--ink));color:var(--hue)}
+.ask output{display:block;margin-top:16px;min-height:3em;line-height:1.5}
+.end{background:#000;overflow:hidden}
+.end .lnk{display:flex;flex-wrap:wrap;gap:4px 28px;padding-block:32px clamp(48px,7vw,110px);color:var(--soft)}
+.end .lnk a{padding:12px 0}.end .lnk a:hover{color:var(--hue)}
+.end .lnk span{margin-left:auto;padding:12px 0}
+.end .cut{position:relative;margin-inline:var(--pad);margin-bottom:var(--pad);overflow:hidden;background:url(img/light-sunset.jpg) 50% 45%/cover}
+.end .cut svg{display:block;width:100%;height:auto;overflow:visible}
+@media(max-width:860px){.ask .g{grid-template-columns:1fr}.end .lnk span{margin-left:0;width:100%}}
+</style>
+<section class="ask" id="zaiavka">
+ <div class="g wrap">
+  <div><h2>Розкажіть про свій простір</h2><p class="sub">Квартира, будинок чи заклад. Кількох речень досить, щоб почати розмову.</p><a class="ig" href="https://www.instagram.com/softhue.studio/" target="_blank" rel="noopener"><small>Instagram</small>@softhue.studio</a></div>
+  <form id="form">
+   <label for="fn">Імʼя<input id="fn" name="name" autocomplete="name" required></label>
+   <label for="fc">Телефон або пошта<input id="fc" name="contact" required></label>
+   <label for="fm">Що плануєте<textarea id="fm" name="message"></textarea></label>
+   <button class="btn" type="submit">Надіслати заявку</button><output id="fo"></output>
+  </form>
+ </div>
+</section>
+</main>
+<footer class="end">
+ <nav class="lnk wrap" aria-label="Нижнє меню"><a href="#proiekt">Проєкт</a><a href="#svitlo">Світло</a><a href="#prostory">Простори</a><a href="#kolir">Палітра</a><a href="#robota">Як працюємо</a><a href="#zaiavka">Заявка</a><a href="https://www.instagram.com/softhue.studio/" target="_blank" rel="noopener">Instagram</a><span>© 2026 SOFT.HUE</span></nav>
+ <div class="cut"><svg viewBox="0 -700 6108 712" role="img" aria-label="SOFT.HUE"><path fill-rule="evenodd" d="M-9000-9000H9000V9000H-9000ZM425 12Q336 12 259 2Q182 -9 124 -34Q66 -60 33 -106Q0 -151 0 -220Q0 -222 0 -226Q0 -229 1 -233H242Q241 -229 241 -226Q241 -222 241 -219Q241 -189 261 -173Q281 -157 317 -152Q353 -146 400 -146Q419 -146 440 -146Q460 -147 480 -150Q499 -152 514 -157Q530 -162 540 -170Q549 -179 549 -192Q549 -210 526 -220Q504 -230 466 -236Q427 -241 380 -246Q332 -251 281 -259Q230 -267 182 -282Q135 -296 96 -321Q58 -346 36 -385Q13 -424 13 -480Q13 -540 44 -582Q76 -624 130 -650Q184 -676 254 -688Q324 -700 400 -700Q478 -700 546 -688Q615 -677 668 -652Q720 -627 750 -586Q780 -546 780 -488V-476H541V-480Q541 -500 528 -516Q515 -531 486 -540Q457 -550 410 -550Q362 -550 330 -544Q298 -538 282 -528Q267 -517 267 -505Q267 -487 290 -477Q312 -467 350 -462Q389 -456 436 -451Q484 -446 535 -438Q586 -431 634 -418Q681 -404 720 -380Q758 -356 780 -319Q803 -282 803 -228Q803 -143 754 -90Q704 -37 618 -12Q533 12 425 12ZM1284 12Q1143 12 1040 -31Q937 -74 881 -154Q825 -233 825 -344Q825 -455 881 -535Q937 -615 1040 -658Q1143 -700 1284 -700Q1426 -700 1528 -658Q1631 -615 1687 -535Q1743 -455 1743 -344Q1743 -233 1687 -154Q1631 -74 1528 -31Q1426 12 1284 12ZM1284 -159Q1331 -159 1369 -172Q1407 -184 1434 -208Q1461 -231 1475 -263Q1489 -295 1489 -333V-357Q1489 -395 1475 -426Q1461 -458 1434 -481Q1407 -504 1369 -516Q1331 -529 1284 -529Q1237 -529 1199 -516Q1161 -504 1134 -481Q1107 -458 1093 -426Q1079 -395 1079 -357V-333Q1079 -295 1093 -263Q1107 -231 1134 -208Q1161 -184 1199 -172Q1237 -159 1284 -159ZM1765 0V-688H2461V-517H2012V-401H2405V-230H2012V0ZM2775 0V-499H2483V-688H3314V-499H3022V0ZM3336 0V-206H3597V0ZM3619 0V-688H3866V-444H4233V-688H4480V0H4233V-255H3866V0ZM4922 12Q4780 12 4687 -28Q4594 -67 4548 -144Q4502 -220 4502 -331V-688H4749V-342Q4749 -256 4794 -208Q4840 -160 4922 -160Q5005 -160 5050 -208Q5096 -256 5096 -342V-688H5343V-331Q5343 -220 5297 -144Q5251 -67 5158 -28Q5064 12 4922 12ZM5365 0V-688H6100V-517H5613V-428H6033V-266H5613V-171H6108V0Z"/></svg></div>
+</footer>
+
+<script>
+{
+ const $=i=>document.getElementById(i),nav=$('nav'),menu=$('menu'),film=$('film'),hero=$('holovna'),pause=$('pause');
+ const toggle=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);menu.lastElementChild.textContent=o?'Закрити':'Меню'};
+ menu.onclick=()=>toggle(!nav.classList.contains('open'));
+ nav.addEventListener('click',e=>e.target.closest('.links a')&&toggle(false));
+ addEventListener('keydown',e=>e.key==='Escape'&&toggle(false));
+ const sync=()=>{hero.classList.toggle('paused',film.paused);pause.setAttribute('aria-label',film.paused?'Увімкнути відео':'Зупинити відео')};
+ film.onplay=film.onpause=sync;
+ pause.onclick=()=>film.paused?film.play().catch(()=>{}):film.pause();
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){film.autoplay=false;film.pause()}
+ sync();
+}
+</script>
+<script>
+{
+ const $=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)],root=document.documentElement;
+ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=v=>Math.max(0,Math.min(1,v));
+ root.classList.add('js');
+
+ /* Галерея: щоб змінити фото, правте цей список */
+ const pics=[['living','Вітальня'],['relief','Вітальня, рельєфне панно'],['table','Їдальня'],['dinner','Їдальня перед вечерею'],['kitchen','Кухня за лляною шторою'],['hall','Передпокій'],['bathday','Ванна вдень'],['bath','Ванна ввечері'],['onyx','Камʼяна раковина'],['bed','Світла спальня'],['bedforest','Світла спальня, штори відкриті'],['bedside','Узголівʼя'],['shelves','Гардеробна'],['passage','Перехід зі спальні']];
+ const reel=$('reel');
+ reel.innerHTML=pics.map(([f,t],i)=>`<li><button type="button" data-i="${i}" aria-label="Збільшити: ${t}"><img src="img/${f}.jpg" alt="${t}" ${i>3?'loading="lazy"':''}></button><p>${t}</p></li>`).join('');
+ const go=d=>{const x=reel.scrollLeft,pad=parseFloat(getComputedStyle(reel).paddingLeft),li=all('li',reel),pos=li.map(l=>l.offsetLeft-reel.offsetLeft-pad);
+  const n=d>0?pos.find(p=>p>x+8):pos.filter(p=>p<x-8).pop();reel.scrollTo({left:n??(d>0?reel.scrollWidth:0),behavior:calm?'auto':'smooth'})};
+ $('rn').onclick=()=>go(1);$('rp').onclick=()=>go(-1);
+ reel.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();go(d)}};
+ const box=$('box'),[bi]=all('img',box),[bt]=all('p',box),[bx,bp,bn]=all('button',box);let cur=0;
+ const show=i=>{cur=(i+pics.length)%pics.length;bi.src=`img/${pics[cur][0]}.jpg`;bi.alt=bt.textContent=pics[cur][1]};
+ reel.onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i);box.showModal()}};
+ bx.onclick=()=>box.close();bp.onclick=()=>show(cur-1);bn.onclick=()=>show(cur+1);
+ box.onclick=e=>e.target===box&&box.close();
+ box.onkeydown=e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)};
+
+ /* Палітра: колір, назва, матеріал, фото */
+ const tones=[['#e7dbce','Льон','Штори, оббивка','living','12% 50%'],['#c69f72','Онікс','Раковина з підсвіткою','onyx'],['#8b6e56','Дуб','Стіни, фасади','hall'],['#754a32','Глина','Стеля, штукатурка','table'],['#432513','Горіх','Стіни темної спальні','passage'],['#2d2621','Вугілля','Плитка, стіл','sink']];
+ const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return c[0]*.2126+c[1]*.7152+c[2]*.0722};
+ const bands=$('bands');
+ bands.innerHTML=tones.map(([c,n,m,f,p='50% 60%'],i)=>`<button type="button" aria-pressed="${i===0}" style="--c:${c};--t:${lum(c)>.2?'#24120a':'#fff'};--p:${p}"><img src="img/${f}.jpg" alt="" loading="lazy"><span><b>${n}</b>${m}</span></button>`).join('');
+ const pick=i=>{all('button',bands).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))};
+ all('button',bands).forEach((b,i)=>{b.onclick=()=>{pick(i);const c=tones[i][0],l=lum(c);
+   /* темні відтінки лишаємо для форми, а кнопки на чорному освітлюємо, щоб їх було видно */
+   root.style.setProperty('--hue',l>.2?c:`color-mix(in srgb,${c} 45%,#f3dccb)`)}});
+
+ /* Маніфест: слова засвічуються від скролу */
+ const say=$('say');say.innerHTML=say.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');const words=all('span',say);
+
+ const day=$('svitlo'),shots=all('.fr img',day),tabs=all('.sw button',day),dt=$('dtext');
+ const said=['Удень паперова перегородка розсіює світло, і кімната лишається спокійною.','На заході та сама стіна стає теплою, ніби її перефарбували.','Уночі досить одного світильника біля ліжка.'];
+ let now=0;
+ tabs.forEach((b,i)=>b.onclick=()=>{const r=day.getBoundingClientRect(),len=r.height-innerHeight;scrollTo({top:scrollY+r.top+len*[.04,.5,.97][i],behavior:calm?'auto':'smooth'})});
+ const grow=$('yidalnia'),gp=grow.firstElementChild,par=document.querySelector('[data-par]'),top=$('top'),hero=$('holovna');
+ const prog=el=>{const r=el.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))};
+ let tick=0;
+ const draw=()=>{tick=0;const H=innerHeight;
+  top.classList.toggle('on',hero.getBoundingClientRect().bottom<60);
+  const s=say.getBoundingClientRect(),k=cl((H*.82-s.top)/(s.height+H*.32))*words.length;words.forEach((w,i)=>w.classList.toggle('on',i<k));
+  const p=prog(day),a=cl((p-.2)/.22),b=cl((p-.62)/.22);
+  shots[1].style.opacity=a;shots[2].style.opacity=b;
+  const t=b>.5?2:a>.5?1:0;
+  if(t!==now){now=t;day.dataset.t=t;dt.textContent=said[t];tabs.forEach((x,i)=>x.setAttribute('aria-pressed',i===t))}
+  [cl(p/.31),cl((p-.31)/.42),cl((p-.73)/.27)].forEach((v,i)=>tabs[i].firstChild.style.setProperty('--p',v));
+  if(!calm){
+   const g=cl((H-grow.getBoundingClientRect().top)/(H*1.75)),e=1-(1-g)**2;
+   gp.style.setProperty('--x',(1-e)*26+'%');gp.style.setProperty('--y',(1-e)*20+'%');gp.style.setProperty('--o',cl((g-.72)/.2));
+   const q=par.parentElement.getBoundingClientRect();par.style.transform=`translateY(${cl((H-q.top)/(H+q.height))*12-6}%)`;
+  }
+ };
+ const ask=()=>tick||(tick=requestAnimationFrame(draw));
+ addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);draw();
+
+ const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{threshold:.15});
+ all('.rise').forEach(e=>seen.observe(e));
+ /* відео вантажаться і грають лише на екрані */
+ const film=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:o})=>{if(calm){v.controls=true;return}o?v.play().catch(()=>{}):v.pause()}),{rootMargin:'200px'});
+ all('[data-lazy]').forEach(v=>film.observe(v));
+ const steps=all('#steps li'),ph=all('#ph img');
+ const step=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=steps.indexOf(e.target);steps.forEach((s,j)=>s.classList.toggle('on',i===j));ph.forEach((s,j)=>s.classList.toggle('on',i===j))}}),{rootMargin:'-45% 0px -50% 0px'});
+ steps.forEach(s=>step.observe(s));
+
+ /* TODO: підключити реальну відправку (пошта, Telegram-бот або CRM) */
+ $('form').onsubmit=e=>{e.preventDefault();$('fo').textContent='Форму ще не підключено, тому заявка нікуди не пішла. Текст лишився в полях.'};
+}
+</script>
+<script type="module">const h=self.claude?.hot,ids=["fn","fc","fm"],$=i=>document.getElementById(i);h?.snapshot(()=>({f:ids.map(i=>$(i).value)}));h?.ready(d=>d?.f?.forEach((v,k)=>{if(v)$(ids[k]).value=v}))</script>
+</body></html>
