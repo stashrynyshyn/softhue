@@ -13,8 +13,9 @@ python3 -m http.server 8000
 ## Структура
 
 - `index.html`: уся сторінка разом зі стилями й скриптами
-- `img/`: фото проєкту «Яблуниця»
-- `hero.mp4`, `dining.mp4`, `stone.mp4`: відео, поруч їхні обкладинки `.jpg`
+- `img/`: фото проєктів «Яблуниця», Old Town і Tactile Minimalism
+- `fonts/`: Caviar Dreams (Lauren Thompson, Nymphont). Для сайту можна, поширювати сам файл окремо не можна
+- `hero.mp4`, `dining.mp4`, `stone.mp4`: відео, поруч їхні обкладинки `.jpg`. Версії `-2k` для комп'ютера, звичайні для телефона
 
 ## Ще не зроблено
 
