@@ -87,12 +87,14 @@ a{color:inherit;text-decoration:none}ul{list-style:none}
  .links .m,.tag{display:none}
  .band{padding-bottom:clamp(10px,1vw,18px)}
 }
+/* Телефон: без накладання шарів поверх відео */
+@media(max-width:860px){.band::before{mix-blend-mode:normal;background:rgb(206 168 142/.34)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head>
 <body>
 <main>
 <section class="hero" id="holovna">
- <video id="film" poster="poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="hero-2k.mp4" type="video/mp4" media="(min-width:861px)"><source src="hero.mp4" type="video/mp4"></video>
+ <video id="film" poster="poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="hero-m.mp4" type="video/mp4" media="(max-width:600px) and (orientation:portrait)"><source src="hero-2k.mp4" type="video/mp4" media="(min-width:861px)"><source src="hero.mp4" type="video/mp4"></video>
 
  <header class="band">
   <nav class="nav" id="nav" aria-label="Головне меню">
@@ -167,6 +169,26 @@ img{display:block;max-width:100%}
 .mv .reel.in li{opacity:1;translate:none}
 .mv .tac .pair{overflow:hidden}
 @media(max-width:860px){.mv .bands button{translate:-101% 0}}
+
+/* ===== Телефон: спокійний режим. Рухаються лише прозорість і зсув, нічого не перекриває сусідній блок ===== */
+@media(max-width:860px){
+ .slats,.door{display:none}
+ .lite .soft{opacity:0;transform:translate3d(0,18px,0);transition:opacity .55s ease-out,transform .55s ease-out}
+ .lite .soft.in{opacity:1;transform:none}
+ .js.lite .say span{opacity:1;transition:none}
+ .lite .proj .big{height:120vw;min-height:0;max-height:78svh}
+ .lite .proj .big img{inset:0;height:100%}
+ .lite .day{height:250svh;transition:background .7s}
+ .lite .day[data-t="1"]{background:#83451b}.lite .day[data-t="2"]{background:#080b14}
+ .lite .day .fr img{transition:opacity .7s ease-out}
+ .lite .sw i::after{transition:transform .6s ease-out}
+ .lite .grow{height:100svh}.lite .grow .pin{position:relative;height:100%}
+ .lite .grow video{clip-path:none}
+ .lite .ob li,.lite .tac .pair,.lite .reel button,.lite .pg .ph1,.lite .day .fr{background-color:rgb(120 84 60/.25)}
+ .lite .reel{overscroll-behavior-x:contain}
+ .lite .ob img,.lite .reel img{transition:none}
+ .lite .end .cut{background-image:url(img/m/cut.jpg)}
+}
 </style>
 <div class="top" id="top">
  <a href="#holovna" aria-label="SOFT.HUE, на початок"><svg viewBox="0 -700 6108 712" aria-hidden="true"><path d="M425 12Q336 12 259 2Q182 -9 124 -34Q66 -60 33 -106Q0 -151 0 -220Q0 -222 0 -226Q0 -229 1 -233H242Q241 -229 241 -226Q241 -222 241 -219Q241 -189 261 -173Q281 -157 317 -152Q353 -146 400 -146Q419 -146 440 -146Q460 -147 480 -150Q499 -152 514 -157Q530 -162 540 -170Q549 -179 549 -192Q549 -210 526 -220Q504 -230 466 -236Q427 -241 380 -246Q332 -251 281 -259Q230 -267 182 -282Q135 -296 96 -321Q58 -346 36 -385Q13 -424 13 -480Q13 -540 44 -582Q76 -624 130 -650Q184 -676 254 -688Q324 -700 400 -700Q478 -700 546 -688Q615 -677 668 -652Q720 -627 750 -586Q780 -546 780 -488V-476H541V-480Q541 -500 528 -516Q515 -531 486 -540Q457 -550 410 -550Q362 -550 330 -544Q298 -538 282 -528Q267 -517 267 -505Q267 -487 290 -477Q312 -467 350 -462Q389 -456 436 -451Q484 -446 535 -438Q586 -431 634 -418Q681 -404 720 -380Q758 -356 780 -319Q803 -282 803 -228Q803 -143 754 -90Q704 -37 618 -12Q533 12 425 12ZM1284 12Q1143 12 1040 -31Q937 -74 881 -154Q825 -233 825 -344Q825 -455 881 -535Q937 -615 1040 -658Q1143 -700 1284 -700Q1426 -700 1528 -658Q1631 -615 1687 -535Q1743 -455 1743 -344Q1743 -233 1687 -154Q1631 -74 1528 -31Q1426 12 1284 12ZM1284 -159Q1331 -159 1369 -172Q1407 -184 1434 -208Q1461 -231 1475 -263Q1489 -295 1489 -333V-357Q1489 -395 1475 -426Q1461 -458 1434 -481Q1407 -504 1369 -516Q1331 -529 1284 -529Q1237 -529 1199 -516Q1161 -504 1134 -481Q1107 -458 1093 -426Q1079 -395 1079 -357V-333Q1079 -295 1093 -263Q1107 -231 1134 -208Q1161 -184 1199 -172Q1237 -159 1284 -159ZM1765 0V-688H2461V-517H2012V-401H2405V-230H2012V0ZM2775 0V-499H2483V-688H3314V-499H3022V0ZM3336 0V-206H3597V0ZM3619 0V-688H3866V-444H4233V-688H4480V0H4233V-255H3866V0ZM4922 12Q4780 12 4687 -28Q4594 -67 4548 -144Q4502 -220 4502 -331V-688H4749V-342Q4749 -256 4794 -208Q4840 -160 4922 -160Q5005 -160 5050 -208Q5096 -256 5096 -342V-688H5343V-331Q5343 -220 5297 -144Q5251 -67 5158 -28Q5064 12 4922 12ZM5365 0V-688H6100V-517H5613V-428H6033V-266H5613V-171H6108V0Z"/></svg></a>
@@ -200,7 +222,7 @@ img{display:block;max-width:100%}
 @media(max-width:860px){.pg{grid-template-columns:1fr}}
 </style>
 <section class="proj" id="proiekt">
- <div class="big"><img src="img/living2.jpg" alt="Вітальня з панорамним вікном на ліс, світлим диваном і чорним дерев’яним столом" data-par><i class="door"></i><i class="door"></i><div class="name wrap"><h2>Яблуниця</h2></div></div>
+ <div class="big"><img src="img/living2.jpg" srcset="img/m/living2.jpg 900w, img/living2.jpg 2600w" sizes="(max-width:600px) 1px, 3000px" alt="Вітальня з панорамним вікном на ліс, світлим диваном і чорним дерев’яним столом" data-par><i class="door"></i><i class="door"></i><div class="name wrap"><h2>Яблуниця</h2></div></div>
  <div class="pg wrap">
   <div class="rise">
    <p class="sub">Дім серед карпатського лісу. Стіни кольору теплої глини, дуб, льон і одне велике вікно, з якого починається весь сценарій світла.</p>
@@ -234,7 +256,7 @@ img{display:block;max-width:100%}
 <section class="day" id="svitlo" data-t="0">
  <div class="pin wrap">
   <div class="hd"><h2>Одна кімната, <br>три відтінки</h2><p id="dtext" aria-live="polite">Удень паперова перегородка розсіює світло, і кімната лишається спокійною.</p></div>
-  <div class="fr"><img src="img/light-day.jpg" alt="Спальня вдень із м’яким білим світлом"><img src="img/light-sunset.jpg" alt="Та сама спальня на заході з теплим золотим світлом"><img src="img/light-night.jpg" alt="Та сама спальня вночі з одним світильником біля ліжка"></div>
+  <div class="fr"><img src="img/light-day.jpg" srcset="img/m/light-day.jpg 900w, img/light-day.jpg 2600w" sizes="(max-width:600px) 1px, 3000px" alt="Спальня вдень із м’яким білим світлом"><img src="img/light-sunset.jpg" srcset="img/m/light-sunset.jpg 900w, img/light-sunset.jpg 2600w" sizes="(max-width:600px) 1px, 3000px" alt="Та сама спальня на заході з теплим золотим світлом"><img src="img/light-night.jpg" srcset="img/m/light-night.jpg 900w, img/light-night.jpg 2600w" sizes="(max-width:600px) 1px, 3000px" alt="Та сама спальня вночі з одним світильником біля ліжка"></div>
   <div class="sw"><button type="button" aria-pressed="true"><i></i>День</button><button type="button" aria-pressed="false"><i></i>Захід</button><button type="button" aria-pressed="false"><i></i>Ніч</button></div>
  </div>
 </section>
@@ -248,7 +270,7 @@ img{display:block;max-width:100%}
 .grow .tx{z-index:1}
 </style>
 <section class="grow" id="yidalnia">
- <div class="pin"><video data-lazy poster="dining.jpg" muted loop playsinline preload="none" aria-label="Їдальня: сонце рухається стіною біля довгого столу"><source src="dining-2k.mp4" type="video/mp4" media="(min-width:861px)"><source src="dining.mp4" type="video/mp4"></video><div class="tx wrap"><h2>Спершу світло,<br>потім меблі</h2></div></div>
+ <div class="pin"><video data-lazy poster="dining.jpg" muted loop playsinline preload="none" aria-label="Їдальня: сонце рухається стіною біля довгого столу"><source src="dining-m.mp4" type="video/mp4" media="(max-width:600px) and (orientation:portrait)"><source src="dining-2k.mp4" type="video/mp4" media="(min-width:861px)"><source src="dining.mp4" type="video/mp4"></video><div class="tx wrap"><h2>Спершу світло,<br>потім меблі</h2></div></div>
 </section>
 
 <style>
@@ -309,7 +331,7 @@ dialog .x{position:absolute;right:var(--pad);top:16px;background:#000}
 @media(max-width:860px){.mat{grid-template-columns:1fr;min-height:0}.mat .t{gap:20px}}
 </style>
 <section class="mat" id="material">
- <div class="v"><video data-lazy poster="stone.jpg" muted loop playsinline preload="none" aria-label="Вода тече з чорного крана в кам’яну раковину з підсвіткою"><source src="stone-2k.mp4" type="video/mp4" media="(min-width:861px)"><source src="stone.mp4" type="video/mp4"></video></div>
+ <div class="v"><video data-lazy poster="stone.jpg" muted loop playsinline preload="none" aria-label="Вода тече з чорного крана в кам’яну раковину з підсвіткою"><source src="stone-m.mp4" type="video/mp4" media="(max-width:600px)"><source src="stone-2k.mp4" type="video/mp4" media="(min-width:861px)"><source src="stone.mp4" type="video/mp4"></video></div>
  <div class="t"><h2>Камінь, що світиться зсередини</h2><p class="sub rise">Раковина в Яблуниці стала світильником. Підсвітка проходить крізь камінь, і ввечері ванна не потребує верхнього світла.</p></div>
 </section>
 
@@ -344,13 +366,13 @@ dialog .x{position:absolute;right:var(--pad);top:16px;background:#000}
 <section class="ob old" id="oldtown">
  <div class="g wrap">
   <div class="t"><h2>Old Town</h2><p class="sub">Квартира в старому місті. Ліпнина, високі двері й білі віконниці, а поруч горіхове дерево, оксамитовий диван і мармуровий портал.</p></div>
-  <ul><li><button type="button" class="" data-set="old" data-i="0" aria-label="Збільшити: Вітальня з оксамитовим диваном і мармуровим порталом"><img src="img/old1.jpg" alt="Вітальня з оксамитовим диваном і мармуровим порталом" loading="lazy"></button></li><li><button type="button" class="" data-set="old" data-i="1" aria-label="Збільшити: Вітальня, диван і крісла біля вікон"><img src="img/old2.jpg" alt="Вітальня, диван і крісла біля вікон" loading="lazy"></button></li><li><button type="button" class="" data-set="old" data-i="2" aria-label="Збільшити: Їдальня під круглою ліпною розеткою"><img src="img/old3.jpg" alt="Їдальня під круглою ліпною розеткою" loading="lazy"></button></li><li><button type="button" class="" data-set="old" data-i="3" aria-label="Збільшити: Вид згори на стіл і диван"><img src="img/old4.jpg" alt="Вид згори на стіл і диван" loading="lazy"></button></li><li><button type="button" class="" data-set="old" data-i="4" aria-label="Збільшити: Два світлі крісла між віконницями"><img src="img/old5.jpg" alt="Два світлі крісла між віконницями" loading="lazy"></button></li><li><button type="button" class="" data-set="old" data-i="5" aria-label="Збільшити: Обідній стіл за мармуровим порталом"><img src="img/old6.jpg" alt="Обідній стіл за мармуровим порталом" loading="lazy"></button></li></ul>
+  <ul><li><button type="button" class="" data-set="old" data-i="0" aria-label="Збільшити: Вітальня з оксамитовим диваном і мармуровим порталом"><img src="img/old1.jpg" srcset="img/m/old1.jpg 900w, img/old1.jpg 2600w" sizes="(max-width:600px) 1px, 3000px" alt="Вітальня з оксамитовим диваном і мармуровим порталом" loading="lazy"></button></li><li><button type="button" class="" data-set="old" data-i="1" aria-label="Збільшити: Вітальня, диван і крісла біля вікон"><img src="img/old2.jpg" srcset="img/m/old2.jpg 900w, img/old2.jpg 2600w" sizes="(max-width:600px) 1px, 3000px" alt="Вітальня, диван і крісла біля вікон" loading="lazy"></button></li><li><button type="button" class="" data-set="old" data-i="2" aria-label="Збільшити: Їдальня під круглою ліпною розеткою"><img src="img/old3.jpg" srcset="img/m/old3.jpg 900w, img/old3.jpg 2600w" sizes="(max-width:600px) 1px, 3000px" alt="Їдальня під круглою ліпною розеткою" loading="lazy"></button></li><li><button type="button" class="" data-set="old" data-i="3" aria-label="Збільшити: Вид згори на стіл і диван"><img src="img/old4.jpg" srcset="img/m/old4.jpg 900w, img/old4.jpg 2600w" sizes="(max-width:600px) 1px, 3000px" alt="Вид згори на стіл і диван" loading="lazy"></button></li><li><button type="button" class="" data-set="old" data-i="4" aria-label="Збільшити: Два світлі крісла між віконницями"><img src="img/old5.jpg" srcset="img/m/old5.jpg 900w, img/old5.jpg 2600w" sizes="(max-width:600px) 1px, 3000px" alt="Два світлі крісла між віконницями" loading="lazy"></button></li><li><button type="button" class="" data-set="old" data-i="5" aria-label="Збільшити: Обідній стіл за мармуровим порталом"><img src="img/old6.jpg" srcset="img/m/old6.jpg 900w, img/old6.jpg 2600w" sizes="(max-width:600px) 1px, 3000px" alt="Обідній стіл за мармуровим порталом" loading="lazy"></button></li></ul>
  </div>
 </section>
 <section class="ob tac" id="tactile">
- <div class="pair"><button type="button" class="" data-set="tac" data-i="0" aria-label="Збільшити: Вітальня з низьким диваном і лляною шторою"><img src="img/tac1.jpg" alt="Вітальня з низьким диваном і лляною шторою" loading="lazy"></button><button type="button" class="" data-set="tac" data-i="1" aria-label="Збільшити: Лляна штора відділяє спальню"><img src="img/tac2.jpg" alt="Лляна штора відділяє спальню" loading="lazy"></button></div>
+ <div class="pair"><button type="button" class="" data-set="tac" data-i="0" aria-label="Збільшити: Вітальня з низьким диваном і лляною шторою"><img src="img/tac1.jpg" srcset="img/m/tac1.jpg 900w, img/tac1.jpg 2600w" sizes="(max-width:600px) 1px, 3000px" alt="Вітальня з низьким диваном і лляною шторою" loading="lazy"></button><button type="button" class="" data-set="tac" data-i="1" aria-label="Збільшити: Лляна штора відділяє спальню"><img src="img/tac2.jpg" srcset="img/m/tac2.jpg 900w, img/tac2.jpg 2600w" sizes="(max-width:600px) 1px, 3000px" alt="Лляна штора відділяє спальню" loading="lazy"></button></div>
  <div class="t wrap"><h2>Tactile Minimalism</h2><p class="sub">Стіни з темного дерева, глибокий килим і лляна штора замість перегородки. Мінімум речей, і кожну хочеться торкнутися.</p></div>
- <ul class="wrap"><li><button type="button" class="" data-set="tac" data-i="2" aria-label="Збільшити: Спальня з ліжком на низькому подіумі"><img src="img/tac3.jpg" alt="Спальня з ліжком на низькому подіумі" loading="lazy"></button></li><li><button type="button" class="" data-set="tac" data-i="3" aria-label="Збільшити: Їдальня з дерев’яним столом"><img src="img/tac4.jpg" alt="Їдальня з дерев’яним столом" loading="lazy"></button></li><li><button type="button" class="" data-set="tac" data-i="4" aria-label="Збільшити: Кухня з золотистими фасадами"><img src="img/tac5.jpg" alt="Кухня з золотистими фасадами" loading="lazy"></button></li><li><button type="button" class="" data-set="tac" data-i="5" aria-label="Збільшити: Ранкове світло на кухні"><img src="img/tac6.jpg" alt="Ранкове світло на кухні" loading="lazy"></button></li></ul>
+ <ul class="wrap"><li><button type="button" class="" data-set="tac" data-i="2" aria-label="Збільшити: Спальня з ліжком на низькому подіумі"><img src="img/tac3.jpg" srcset="img/m/tac3.jpg 900w, img/tac3.jpg 2600w" sizes="(max-width:600px) 1px, 3000px" alt="Спальня з ліжком на низькому подіумі" loading="lazy"></button></li><li><button type="button" class="" data-set="tac" data-i="3" aria-label="Збільшити: Їдальня з дерев’яним столом"><img src="img/tac4.jpg" srcset="img/m/tac4.jpg 900w, img/tac4.jpg 2600w" sizes="(max-width:600px) 1px, 3000px" alt="Їдальня з дерев’яним столом" loading="lazy"></button></li><li><button type="button" class="" data-set="tac" data-i="4" aria-label="Збільшити: Кухня з золотистими фасадами"><img src="img/tac5.jpg" srcset="img/m/tac5.jpg 900w, img/tac5.jpg 2600w" sizes="(max-width:600px) 1px, 3000px" alt="Кухня з золотистими фасадами" loading="lazy"></button></li><li><button type="button" class="" data-set="tac" data-i="5" aria-label="Збільшити: Ранкове світло на кухні"><img src="img/tac6.jpg" srcset="img/m/tac6.jpg 900w, img/tac6.jpg 2600w" sizes="(max-width:600px) 1px, 3000px" alt="Ранкове світло на кухні" loading="lazy"></button></li></ul>
 </section>
 
 <style>
@@ -427,32 +449,34 @@ dialog .x{position:absolute;right:var(--pad);top:16px;background:#000}
  const sync=()=>{hero.classList.toggle('paused',film.paused);pause.setAttribute('aria-label',film.paused?'Увімкнути відео':'Зупинити відео')};
 
  /* Відео грає одразу після відкриття. Зупиняє його лише сам відвідувач кнопкою паузи */
- const snd=$('snd');let stop=false,want=true,may=false;
+ const snd=$('snd');let away=false,stop=false,want=true,may=false;
  film.muted=true;film.volume=.5;const fades=film.volume===.5; /* iPhone не дає змінювати гучність, там звук просто вимикається */
  const quiet=()=>{may=false;film.muted=true;film.play().catch(()=>{});mix()};
- const keep=()=>{if(film.paused&&!stop&&!document.hidden)film.play().catch(()=>{if(!film.muted)quiet()})};
+ const keep=()=>{if(film.paused&&!stop&&!away&&!document.hidden)film.play().catch(()=>{if(!film.muted)quiet()})};
  /* Від скролу звук плавно стихає */
  const mix=()=>{
   const v=Math.max(0,Math.min(1,1-scrollY/(hero.offsetHeight*.75))),hear=want&&may&&!document.hidden&&v>(fades?0:.5);
   if(fades)film.volume=v*v;
   if(film.muted===hear)film.muted=!hear;
-  snd.setAttribute('aria-pressed',want&&may);
+  const on=String(want&&may);if(snd.getAttribute('aria-pressed')!==on)snd.setAttribute('aria-pressed',on);
  };
  /* Браузери дозволяють звук лише після першого дотику чи кліку. Якщо не дали, відео грає далі без звуку */
  const loud=()=>{may=true;mix();film.play().then(sync,quiet)};
  const first=e=>{
-  if(e.target.closest?.('.ctl')||stop)return;
+  if(e.target.closest?.('.ctl')||stop||away)return;
   if(!may&&want&&(e.type==='click'||navigator.userActivation?.isActive))loud();else keep();
  };
  for(const n of ['pointerup','touchend','click','keydown'])addEventListener(n,first,{passive:true});
  film.onplay=sync;
- film.onpause=()=>{sync();if(!stop&&!document.hidden)film.muted?keep():quiet()};
+ film.onpause=()=>{sync();if(!stop&&!away&&!document.hidden)film.muted?keep():quiet()};
  film.oncanplay=keep;addEventListener('pageshow',keep);
  document.addEventListener('visibilitychange',()=>{mix();keep()});
  addEventListener('scroll',mix,{passive:true});
  pause.onclick=()=>{stop=!film.paused;stop?film.pause():want?loud():keep()};
  snd.onclick=()=>{want=!(want&&may);if(want){stop=false;loud()}else mix()};
  sync();keep();
+ /* Телефон: банер поза екраном стоїть, щоб не заважати іншим відео */
+ if(matchMedia('(max-width:860px)').matches)new IntersectionObserver(([e])=>{away=!e.isIntersecting;away?film.pause():keep()}).observe(hero);
  if(fades)loud(); /* на iPhone спроба без дотику лише спинила б відео */
 }
 </script>
@@ -461,11 +485,14 @@ dialog .x{position:absolute;right:var(--pad);top:16px;background:#000}
  const $=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)],root=document.documentElement;
  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=v=>Math.max(0,Math.min(1,v));
  root.classList.add('js');
+ /* Телефон: легкий режим без покадрових ефектів */
+ const lite=matchMedia('(max-width:860px)').matches,small=matchMedia('(max-width:600px)').matches;if(lite)root.classList.add('lite');
+ const pic=f=>small&&f==='living'?'img/m/living.jpg':`img/${f}.jpg`;
 
  /* Галерея: щоб змінити фото, правте цей список */
  const pics=[['living','Вітальня'],['relief','Вітальня, рельєфне панно'],['table','Їдальня'],['dinner','Їдальня перед вечерею'],['kitchen','Кухня за лляною шторою'],['hall','Передпокій'],['bathday','Ванна вдень'],['bath','Ванна ввечері'],['onyx','Кам’яна раковина'],['bed','Світла спальня'],['bedforest','Світла спальня, штори відкриті'],['bedside','Узголів’я'],['shelves','Гардеробна'],['passage','Перехід зі спальні']];
  const reel=$('reel');
- reel.innerHTML=pics.map(([f,t],i)=>`<li><button type="button" data-i="${i}" aria-label="Збільшити: ${t}"><img src="img/${f}.jpg" alt="${t}" ${i>3?'loading="lazy"':''}></button><p>${t}</p></li>`).join('');
+ reel.innerHTML=pics.map(([f,t],i)=>`<li><button type="button" data-i="${i}" aria-label="Збільшити: ${t}"><img src="${pic(f)}" alt="${t}" ${i>3?'loading="lazy"':''}></button><p>${t}</p></li>`).join('');
  const go=d=>{const x=reel.scrollLeft,pad=parseFloat(getComputedStyle(reel).paddingLeft),li=all('li',reel),pos=li.map(l=>l.offsetLeft-reel.offsetLeft-pad);
   const n=d>0?pos.find(p=>p>x+8):pos.filter(p=>p<x-8).pop();reel.scrollTo({left:n??(d>0?reel.scrollWidth:0),behavior:calm?'auto':'smooth'})};
  $('rn').onclick=()=>go(1);$('rp').onclick=()=>go(-1);
@@ -482,7 +509,7 @@ dialog .x{position:absolute;right:var(--pad);top:16px;background:#000}
  const tones=[['#e7dbce','Льон','Штори, оббивка','living','12% 50%'],['#c69f72','Онікс','Раковина з підсвіткою','onyx'],['#8b6e56','Дуб','Стіни, фасади','hall'],['#754a32','Глина','Стеля, штукатурка','table'],['#432513','Горіх','Стіни темної спальні','passage'],['#2d2621','Вугілля','Плитка, стіл','sink']];
  const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return c[0]*.2126+c[1]*.7152+c[2]*.0722};
  const bands=$('bands');
- bands.innerHTML=tones.map(([c,n,m,f,p='50% 60%'],i)=>`<button type="button" aria-pressed="${i===0}" style="--c:${c};--t:${lum(c)>.2?'#24120a':'#fff'};--p:${p}"><img src="img/${f}.jpg" alt="" loading="lazy"><span><b>${n}</b>${m}</span></button>`).join('');
+ bands.innerHTML=tones.map(([c,n,m,f,p='50% 60%'],i)=>`<button type="button" aria-pressed="${i===0}" style="--c:${c};--t:${lum(c)>.2?'#24120a':'#fff'};--p:${p}"><img src="${pic(f)}" alt="" loading="lazy"><span><b>${n}</b>${m}</span></button>`).join('');
  const pick=i=>{all('button',bands).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))};
  all('button',bands).forEach((b,i)=>{b.onclick=()=>{pick(i);const c=tones[i][0],l=lum(c);
    /* темні відтінки лишаємо для форми, а кнопки на чорному освітлюємо, щоб їх було видно */
@@ -499,8 +526,9 @@ dialog .x{position:absolute;right:var(--pad);top:16px;background:#000}
  const prog=el=>{const r=el.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))};
  /* Переходи між секціями. Вимкнені, якщо в системі стоїть «Зменшення руху» */
  const look=[],doors=all('.door'),pair=document.querySelector('.tac .pair'),sun=$('zaiavka');let slats=[],under=[];
- if(calm)doors.forEach(d=>d.remove());
- else{
+ if(calm||lite)doors.forEach(d=>d.remove());
+ if(lite&&!calm)all('main h2,.ob li,.pg figure,.reel,.bands,#say,#steps li').forEach(l=>{l.classList.remove('rise');l.classList.add('soft');look.push(l)});
+ if(!calm&&!lite){
   root.classList.add('mv');
   all('main h2').forEach(h=>{let n=0;[...h.childNodes].forEach(t=>{if(t.nodeType!==3)return;const f=document.createDocumentFragment();
    t.data.split(/(\s+)/).forEach(w=>{if(!w.trim())return f.append(w);const o=document.createElement('span'),q=document.createElement('span');o.className='w';o.style.setProperty('--n',n++);q.textContent=w;o.append(q);f.append(o)});t.replaceWith(f)});look.push(h)});
@@ -511,8 +539,16 @@ dialog .x{position:absolute;right:var(--pad);top:16px;background:#000}
   slats=all('.slats').map(d=>{const b=d.firstElementChild;b.innerHTML='<i></i>'.repeat(innerWidth>860?14:7);return[d,[...b.children]]});
   under=all('.mat,.tac').map(x=>{let n=x.nextElementSibling;while(n&&!n.offsetHeight&&!n.matches('.slats'))n=n.nextElementSibling;return[x,n]}).filter(x=>x[1]);
  }
- let tick=0;
- const draw=()=>{tick=0;const H=innerHeight;
+ let tick=0,atTop=null;
+ /* Телефон: лише верхня смуга і зміна дня. Висоту беремо раз, бо адресний рядок міняє innerHeight посеред скролу */
+ const calmDraw=()=>{tick=0;
+  const on=hero.getBoundingClientRect().bottom<60;if(on!==atTop){atTop=on;top.classList.toggle('on',on)}
+  const r=day.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)return;
+  const p=cl(-r.top/(r.height-day.firstElementChild.offsetHeight)),t=p>.66?2:p>.33?1:0;
+  if(t!==now||!tabs[0].dataset.ok){tabs[0].dataset.ok=1;now=t;day.dataset.t=t;dt.textContent=said[t];shots[1].style.opacity=t>0?1:0;shots[2].style.opacity=t>1?1:0;
+   tabs.forEach((x,i)=>{x.setAttribute('aria-pressed',i===t);x.firstChild.style.setProperty('--p',i<=t?1:0)})}
+ };
+ const draw=lite?calmDraw:()=>{tick=0;const H=innerHeight;
   top.classList.toggle('on',hero.getBoundingClientRect().bottom<60);
   const s=say.getBoundingClientRect(),k=cl((H*.82-s.top)/(s.height+H*.32))*words.length;words.forEach((w,i)=>w.classList.toggle('on',i<k));
   const p=prog(day),a=cl((p-.2)/.22),b=cl((p-.62)/.22);
@@ -535,10 +571,24 @@ dialog .x{position:absolute;right:var(--pad);top:16px;background:#000}
  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);draw();
 
  const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{threshold:.15});
- all('.rise').forEach(e=>seen.observe(e));look.forEach(e=>seen.observe(e));
+ all('.rise').forEach(e=>seen.observe(e));if(!lite)look.forEach(e=>seen.observe(e));
+ else{const soon=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('in');soon.unobserve(e.target)}}),{rootMargin:'0px'});look.forEach(e=>soon.observe(e))}
  /* відео вантажаться і грають лише на екрані */
+ if(lite){
+  /* Вантажимо заздалегідь, граємо видиме, при невдачі пробуємо ще: коли відео готове, при дотику, після повернення на сторінку */
+  const vids=all('[data-lazy]'),seenNow=new Set(),go=v=>{if(seenNow.has(v)&&v.paused&&!document.hidden){v.muted=true;v.play().catch(()=>{})}},again=()=>seenNow.forEach(go);
+  const load=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:o})=>{if(o){v.preload='auto';v.load();load.unobserve(v)}}),{rootMargin:'1400px 0px'});
+  const play=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:o})=>{if(o){seenNow.add(v);go(v)}else{seenNow.delete(v);v.pause()}}),{threshold:.05});
+  vids.forEach(v=>{v.muted=v.defaultMuted=true;v.addEventListener('canplay',()=>go(v));load.observe(v);play.observe(v)});
+  /* Фото довантажуємо тихо у фоні, щоб вони не вискакували під час гортання */
+  const early=()=>all('main img[loading=lazy]').forEach(i=>{if(!i.closest('#ph,#bands [aria-pressed=false],.reel li:nth-child(n+4)'))i.loading='eager'});
+  document.readyState==='complete'?setTimeout(early,400):addEventListener('load',()=>setTimeout(early,400));
+  for(const n of ['touchend','click'])addEventListener(n,again,{passive:true});
+  addEventListener('pageshow',again);document.addEventListener('visibilitychange',again);
+ }else{
  const film=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:o})=>{if(calm){v.controls=true;return}o?v.play().catch(()=>{}):v.pause()}),{rootMargin:'200px'});
  all('[data-lazy]').forEach(v=>film.observe(v));
+ }
  const steps=all('#steps li'),ph=all('#ph img');
  const step=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=steps.indexOf(e.target);steps.forEach((s,j)=>s.classList.toggle('on',i===j));ph.forEach((s,j)=>s.classList.toggle('on',i===j))}}),{rootMargin:'-45% 0px -50% 0px'});
  steps.forEach(s=>step.observe(s));
